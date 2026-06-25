@@ -11,6 +11,7 @@ public class Tarefa implements ITarefa{
         this.id = id;
         this.titulo = titulo;
         this.descricao = descricao;
+        this.concluido = false;
     }
 
     public int getId() {
@@ -44,7 +45,10 @@ public class Tarefa implements ITarefa{
     @Override
     public String toString() {
         String status = concluido ? "Concluída" : "Pendente";
-        return "Tarefa [id=" + id + ", titulo=" + titulo + ", descricao=" + descricao + ", status=" + status + "]";
+        return "ID: " + id +
+                " | Título: " + titulo +
+                " | Descrição: " + descricao +
+                " | Status: " + status;
     }
 
     @Override
