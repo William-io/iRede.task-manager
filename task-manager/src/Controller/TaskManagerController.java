@@ -1,5 +1,6 @@
 package Controller;
 
+import exceptions.TarefaNaoEncontradaException;
 import model.Tarefa;
 
 import java.util.ArrayList;
@@ -24,7 +25,7 @@ public class TaskManagerController {
         }
     }
 
-    public void concluirTarefa(int id) {
+    public void concluirTarefa(int id) throws TarefaNaoEncontradaException {
         for (Tarefa tarefa : tarefas) {
             if (tarefa.getId() == id) {
                 tarefa.concluir();
@@ -32,10 +33,10 @@ public class TaskManagerController {
                 return;
             }
         }
-        System.out.println("Tarefa com ID " + id + " não encontrada.");
+        throw new TarefaNaoEncontradaException("Tarefa com ID " + id + " não encontrada.");
     }
 
-    public void removerTarefa(int id) {
+    public void removerTarefa(int id) throws TarefaNaoEncontradaException {
         for (Tarefa tarefa : tarefas) {
             if (tarefa.getId() == id) {
                 tarefas.remove(tarefa);
@@ -43,6 +44,8 @@ public class TaskManagerController {
                 return;
             }
         }
-        System.out.println("Tarefa com ID " + id + " não encontrada.");
+        throw new TarefaNaoEncontradaException(
+                "Tarefa com ID " + id + " não encontrada."
+        );
     }
 }
